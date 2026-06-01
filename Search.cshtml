@@ -1,0 +1,102 @@
+﻿@model StudentSubmissionApp.Models.Student
+
+@{
+    ViewData["Title"] = "Search Student";
+}
+
+<div class="search-box">
+
+    <h2 class="page-title">🔍 Search Student</h2>
+
+    <form asp-action="Search" method="post">
+
+        <div class="form-group">
+            <label>Mobile Number</label>
+            <input type="text" name="mobile" id="mobile" />
+        </div>
+
+        <p class="or-text">OR</p>
+
+        <div class="form-group">
+            <label>Acknowledgement Number</label>
+            <input type="text" name="ackNo" id="ackNo" />
+        </div>
+
+        <button type="submit"
+                class="btn-search"
+                onclick="return validateSearch()">
+            Search
+        </button>
+
+    </form>
+
+</div>
+
+@if (Model != null)
+{
+    <div class="form-container">
+
+        <h3 class="section-title">
+            Student Details
+        </h3>
+
+        <table class="table-custom">
+
+            <tr>
+                <th>Name</th>
+                <td>@Model.Name</td>
+            </tr>
+
+            <tr>
+                <th>Mobile Number</th>
+                <td>@Model.Mobile</td>
+            </tr>
+
+            <tr>
+                <th>Acknowledgement Number</th>
+                <td>@Model.AckNo</td>
+            </tr>
+
+            <tr>
+                <th>Age</th>
+                <td>@Model.Age</td>
+            </tr>
+
+            <tr>
+                <th>Total Marks</th>
+                <td>@Model.Total</td>
+            </tr>
+
+            <tr>
+                <th>Average</th>
+                <td>@Model.Average</td>
+            </tr>
+
+        </table>
+
+    </div>
+}
+
+<script>
+
+    function validateSearch() {
+
+        let mobile =
+            document.getElementById("mobile").value;
+
+        let ackNo =
+            document.getElementById("ackNo").value;
+
+        if (mobile == "" && ackNo == "") {
+
+            alert(
+              "Please enter Mobile Number OR Acknowledgement Number"
+            );
+
+            return false;
+        }
+
+        return true;
+    }
+
+</script>

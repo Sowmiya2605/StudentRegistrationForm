@@ -1,0 +1,309 @@
+﻿@model StudentSubmissionApp.Models.Student
+
+@{
+    ViewData["Title"] = "Student Registration";
+}
+
+<div class="form-container">
+
+    <h2 class="page-title">
+        🎓 Student Registration Form
+    </h2>
+
+    <form asp-action="Register" method="post">
+
+        <h3 class="section-title">Personal Details</h3>
+
+        <div class="row">
+
+            <div class="col">
+                <label>Name</label>
+                <input asp-for="Name" />
+            </div>
+
+            <div class="col">
+                <label>Date of Birth</label>
+                <input asp-for="DOB"
+                       id="DOB"
+                       type="date"
+                       onchange="calculateAge()" />
+            </div>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col">
+                <label>Age</label>
+                <input asp-for="Age"
+                       id="Age"
+                       readonly />
+            </div>
+
+            <div class="col">
+                <label>Mobile Number</label>
+                <input asp-for="Mobile" />
+            </div>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col">
+                <label>Email</label>
+                <input asp-for="Email" type="email" />
+            </div>
+
+            <div class="col">
+
+                <label>District</label>
+
+                <select asp-for="District"
+                        id="district"
+                        onchange="loadTaluks()">
+
+                    <option value="">Select District</option>
+
+                    <option value="Salem">Salem</option>
+                    <option value="Chennai">Chennai</option>
+                    <option value="Madurai">Madurai</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col">
+
+                <label>Taluk</label>
+
+                <select asp-for="Taluk" id="taluk">
+                    <option value="">Select Taluk</option>
+                </select>
+
+            </div>
+
+            <div class="col">
+                <label>Address Line 1</label>
+                <input asp-for="Address1" />
+            </div>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Address Line 2</label>
+
+            <input asp-for="Address2" />
+
+        </div>
+
+        <h3 class="section-title">
+            📚 Marks Details
+        </h3>
+
+        <div class="row">
+
+            <div class="col">
+                <label>Subject 1</label>
+                <input asp-for="Subject1"
+                       id="Subject1"
+                       type="number"
+                       max="100"
+                       onkeyup="calculateMarks()" />
+            </div>
+
+            <div class="col">
+                <label>Subject 2</label>
+                <input asp-for="Subject2"
+                       id="Subject2"
+                       type="number"
+                       max="100"
+                       onkeyup="calculateMarks()" />
+            </div>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col">
+                <label>Subject 3</label>
+                <input asp-for="Subject3"
+                       id="Subject3"
+                       type="number"
+                       max="100"
+                       onkeyup="calculateMarks()" />
+            </div>
+
+            <div class="col">
+                <label>Subject 4</label>
+                <input asp-for="Subject4"
+                       id="Subject4"
+                       type="number"
+                       max="100"
+                       onkeyup="calculateMarks()" />
+            </div>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col">
+                <label>Subject 5</label>
+                <input asp-for="Subject5"
+                       id="Subject5"
+                       type="number"
+                       max="100"
+                       onkeyup="calculateMarks()" />
+            </div>
+
+            <div class="col">
+                <label>Total</label>
+                <input asp-for="Total"
+                       id="Total"
+                       readonly />
+            </div>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col">
+                <label>Average</label>
+                <input asp-for="Average"
+                       id="Average"
+                       readonly />
+            </div>
+
+        </div>
+
+        <button type="submit" class="btn-submit">
+            Submit Student Details
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+
+    function calculateAge() {
+
+        let dob =
+            document.getElementById("DOB").value;
+
+        if (dob) {
+
+            let birthDate = new Date(dob);
+            let today = new Date();
+
+            let age =
+                today.getFullYear() -
+                birthDate.getFullYear();
+
+            let monthDifference =
+                today.getMonth() -
+                birthDate.getMonth();
+
+            if (
+                monthDifference < 0 ||
+                (monthDifference === 0 &&
+                today.getDate() < birthDate.getDate())
+            ) {
+                age--;
+            }
+
+            document.getElementById("Age").value =
+                age;
+        }
+    }
+
+
+    function loadTaluks() {
+
+        let district =
+            document.getElementById("district").value;
+
+        let taluk =
+            document.getElementById("taluk");
+
+        taluk.innerHTML =
+            "<option value=''>Select Taluk</option>";
+
+        let taluks = {
+
+            "Salem":
+                ["Omalur", "Mettur", "Attur"],
+
+            "Chennai":
+                ["T Nagar", "Tambaram", "Guindy"],
+
+            "Madurai":
+                ["Melur", "Usilampatti", "Thirumangalam"]
+
+        };
+
+        if (district in taluks) {
+
+            taluks[district].forEach(function(item) {
+
+                let option =
+                    document.createElement("option");
+
+                option.value = item;
+
+                option.text = item;
+
+                taluk.appendChild(option);
+
+            });
+        }
+    }
+
+
+    function calculateMarks() {
+
+        let s1 =
+            parseInt(document.getElementById("Subject1").value) || 0;
+
+        let s2 =
+            parseInt(document.getElementById("Subject2").value) || 0;
+
+        let s3 =
+            parseInt(document.getElementById("Subject3").value) || 0;
+
+        let s4 =
+            parseInt(document.getElementById("Subject4").value) || 0;
+
+        let s5 =
+            parseInt(document.getElementById("Subject5").value) || 0;
+
+        if (
+            s1 > 100 ||
+            s2 > 100 ||
+            s3 > 100 ||
+            s4 > 100 ||
+            s5 > 100
+        ) {
+
+            alert("Marks cannot exceed 100");
+            return;
+        }
+
+        let total =
+            s1 + s2 + s3 + s4 + s5;
+
+        let average =
+            total / 5;
+
+        document.getElementById("Total").value =
+            total;
+
+        document.getElementById("Average").value =
+            average.toFixed(2);
+    }
+
+</script>
